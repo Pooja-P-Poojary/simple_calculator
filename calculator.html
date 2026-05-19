@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+    <title>Simple Calculator</title> 
+    <style>
+  
+ body {
+  
+ font-family: 'Segoe UI', sans-serif;
+  
+ background-color: lightgray;
+  
+ }
+  
+ h2,
+  
+ h3 {
+  
+ text-align: center;
+  
+ color: darkblue;
+  
+ }
+  
+ .calculator {
+  
+ max-width: 600px;
+  
+ margin: auto;
+  
+ background-color: white;
+  
+ padding: 25px;
+  
+ border-radius: 12px;
+  
+ }
+  
+ .section {
+  
+ margin-bottom: 30px;  
+border: 1px solid gray;
+  
+ padding: 20px;
+  
+ border-radius: 8px;
+  
+ background-color: whitesmoke;
+  
+ }
+  
+ label {
+  
+ font-weight: bold;
+  
+ }
+  
+ input[type="number"] {
+  
+ width: 90%;
+  
+ padding: 10px;
+  
+ margin: 10px 0;
+  
+ font-size: 26px;
+  
+ font-weight: bold;
+  
+ border-radius: 8px;
+  
+ }
+  
+ button {
+  
+ margin: 5px;
+  
+ padding: 10px 15px;
+  
+ font-size: 20px;
+  
+ border: none;
+  
+ border-radius: 6px;
+  
+ background-color: dodgerblue;
+  
+ color: white;
+  
+ cursor: pointer;
+  
+ }
+  
+ button:hover {  
+background-color: deepskyblue;
+  
+ }
+  
+ #result,
+  
+ #result2 {
+  
+ margin-top: 20px;
+  
+ font-size: 28px;
+  
+ font-weight: bold;
+  
+ text-align: center;
+  
+ color: green;
+  
+ }
+  
+ </style> <script>
+  
+ function calculate(operation) {
+  
+ document.getElementById("result").textContent = '';
+  
+ const n1 = parseFloat(document.getElementById("num1").value);
+  
+ const n2 = parseFloat(document.getElementById("num2").value);
+  
+ if (isNaN(n1) || isNaN(n2)) {
+  
+ alert("Please Enter valid numbers !");
+  
+ return
+  
+ }
+  
+ let res = '';
+  
+ switch (operation) {
+  
+ // Can also write with concatenation operator:
+  
+ // res = "Sum: " + (n1 + n2)
+  
+ case 'add': res = `Sum: ${n1 + n2}`; break;
+  
+ case 'sub': res = `Difference: ${n1 - n2}`; break;
+  
+ case 'mul': res = `Product: ${n1 * n2}`; break;
+  
+ case 'div':
+  
+ if (n2 !== 0) {
+  
+ res = `Quotient: ${(n1 / n2).toFixed(2)}`;  
+} else {
+  
+ res = "Cannot divide by 0";
+  
+ }
+  
+ // Can also be written as follows using Ternary Operator
+  
+ res = n2 !== 0 ? `Quotient: ${(n1 / n2).toFixed(2)}` : "Cannot divide by 0";
+  
+ break;
+  
+ case 'mod':
+  
+ res = n2 !== 0 ? `Remainder: ${n1 % n2}` : "Cannot modulo by 0";
+  
+ break;
+  
+ case 'pow': res = `Power: ${Math.pow(n1, n2)}`; break;
+  
+ default: res = "Invalid operation";
+  
+ }
+  
+ document.getElementById("result").textContent = res;
+  
+ }
+  
+ function calculateSingle(operation) {
+  
+ document.getElementById("result2").textContent = '';
+  
+ const single = parseFloat(document.getElementById("numSingle").value);
+  
+ if (isNaN(single)) {
+  
+ alert("Please Enter a valid Number !");
+  
+ return;
+  
+ }
+  
+ let res = '';
+  
+ switch (operation) {
+  
+ case 'sqrt': res = `Square Root of ${single}: ${Math.sqrt(single).toFixed(2)}`; break;
+  
+ case 'square': res = `Square of ${single}: ${Math.pow(single, 2)}`; break;
+  
+ default: res = "Invalid operation";
+  
+ }
+  
+ document.getElementById("result2").textContent = res;
+  
+ }
+  
+ </script>  
+ </head>
+ <body> 
+    <h2>Simple Calculator</h2> 
+    <div class="calculator"> <div id="result"></div> <div class="section"> 
+        <h3>Operations with Two Numbers</h3>
+        <label>Enter Number 1:</label><br>
+
+<input type="number" id="num1"><br>
+
+<label>Enter Number 2:</label><br>
+
+<input type="number" id="num2"><br>
+
+ <div style="text-align:center;"><button onclick="calculate('add')">Add</button>
+
+<button onclick="calculate('sub')">Subtract</button>
+
+<button onclick="calculate('mul')">Multiply</button>
+
+<button onclick="calculate('div')">Divide</button>
+
+<button onclick="calculate('mod')">Remainder</button>
+
+<button onclick="calculate('pow')">Power</button>
+
+ </div> </div> <div id="result2"></div> <div class="section"> <h3>Operations with One Number</h3><label>Enter Number:</label><br>
+
+<input type="number" id="numSingle"><br>
+
+ <div style="text-align:center;"><button onclick="calculateSingle('sqrt')">Square Root</button>
+
+<button onclick="calculateSingle('square')">Square</button>
+
+ </div> </div> </div>  
+</body>  
+</html>  
